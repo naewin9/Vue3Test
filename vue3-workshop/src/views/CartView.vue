@@ -189,9 +189,9 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useCartStore } from '@/stores/cart'
-
+import { useOrderStore } from '@/stores/order'
 const cartStore = useCartStore()
-
+const orderStore = useOrderStore()
 const cart = computed(() => {
   return cartStore.cart
 })
@@ -238,6 +238,23 @@ function checkout() {
 
 function confirmCheckout() {
   ordering.value = true
+
+  const order = {
+    _id: String(Date.now()),
+    orderId: 'ORD' + Date.now(),
+    buyer: 'Demo User',
+    totalAmount: grandTotal.value,
+
+    items: cart.value.map(item => ({
+      productId: item.productCode,
+      productName: item.productName,
+      quantity: item.quantity,
+      totalPrice: item.price * item.quantity,
+      image: item.image
+    }))
+  }
+
+  orderStore.addOrder(order)
 
   cartStore.cart = []
 

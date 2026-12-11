@@ -7,6 +7,7 @@ import AboutMeView from '../views/AboutMeView.vue'
 import GradeView from '../views/GradeView.vue'
 import ProductView from '../views/ProductView.vue'
 import CartView from '../views/CartView.vue'
+import OrderView from '../views/OrderView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -39,6 +40,11 @@ const router = createRouter({
           path: 'cart',
           name: 'cart',
           component: CartView,
+        },
+        {
+          path: 'orders',
+          name: 'orders',
+          component: OrderView,
         }
       ],
     },
