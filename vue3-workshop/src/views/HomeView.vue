@@ -72,7 +72,7 @@ const workshops = [
     number: '01',
     title: 'About me.',
     description: 'Get to know me a little better.',
-    path: '/me'
+    path: '/aboutme'
   },
   {
     number: '02',

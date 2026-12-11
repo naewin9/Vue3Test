@@ -40,7 +40,7 @@
 
         <v-list class="workshop-menu">
 
-          <v-list-item to="/me">
+          <v-list-item to="/aboutme">
             <v-list-item-title>Workshop 01</v-list-item-title>
           </v-list-item>
 
@@ -105,8 +105,8 @@ const logoutDialog = ref(false)
 const cartCount = ref(0)
 
 const pageTitle = computed(() => {
-  if (route.path === '/me') {
-    return 'ME PAGE'
+  if (route.path === '/aboutme') {
+    return 'ABOUT ME PAGE'
   } else if (route.path === '/grade') {
     return 'GRADE PAGE'
   } else if (route.path === '/product') {
