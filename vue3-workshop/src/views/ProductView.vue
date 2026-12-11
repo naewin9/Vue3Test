@@ -493,6 +493,16 @@ function confirmDeleteProduct(product) {
 
   alert('ลบสินค้าสำเร็จ')
 }
+    function addToCart(product) {
+    const success = cartStore.addToCart(product)
+
+    if (!success) {
+        alert('จำนวนสินค้าเกิน Stock')
+        return
+    }
+
+    alert('เพิ่มสินค้าลงตะกร้าสำเร็จ')
+    }
 </script>
 
 <style scoped>
