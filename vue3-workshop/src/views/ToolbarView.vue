@@ -143,7 +143,7 @@ function logout() {
 
   cartCount.value = 0
 
-  router.replace('/shop-login')
+  router.replace('/login')
 }
 </script>
 

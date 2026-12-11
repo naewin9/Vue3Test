@@ -139,8 +139,8 @@
 
             <div class="card-footer">
             Already have an account?
-            <router-link to="/shop-login" class="login-link">
-                Login
+            <router-link to="/login" class="login-link">
+            Login
             </router-link>
             </div>
 
