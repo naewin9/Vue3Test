@@ -29,7 +29,7 @@
       >
 
         <v-card
-          outlined
+          variant="outlined"
           :to="workshop.path"
           class="workshop-card"
         >
@@ -46,7 +46,7 @@
 
             <span>Explore</span>
 
-            <v-icon small color="#252525">
+            <v-icon size="small" color="#252525">
               mdi-arrow-top-right
             </v-icon>
 
@@ -66,7 +66,28 @@
   </v-container>
 </template>
 
-
+<script setup>
+const workshops = [
+  {
+    number: '01',
+    title: 'About me.',
+    description: 'Get to know me a little better.',
+    path: '/me'
+  },
+  {
+    number: '02',
+    title: 'Grade Calculator.',
+    description: 'A simple way to calculate grades.',
+    path: '/grade'
+  },
+  {
+    number: '03',
+    title: 'The Collection.',
+    description: 'Explore our little shop.',
+    path: '/product'
+  }
+]
+</script>
 
 <style scoped>
 
