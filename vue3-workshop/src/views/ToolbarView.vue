@@ -95,14 +95,18 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useCartStore } from '@/stores/cart'
 
 const route = useRoute()
 const router = useRouter()
+const cartStore = useCartStore()
 
 const logoutDialog = ref(false)
-const cartCount = ref(0)
+const cartCount = computed(() => {
+  return cartStore.cartCount
+})
 
 const pageTitle = computed(() => {
   if (route.path === '/aboutme') {
@@ -120,19 +124,9 @@ const pageTitle = computed(() => {
   }
 })
 
-function updateCartCount() {
-  const cart = JSON.parse(
-    localStorage.getItem('cart') || '[]'
-  )
+//function updateCartCount() {
+//}
 
-  cartCount.value = cart.reduce((total, item) => {
-    return total + item.quantity
-  }, 0)
-}
-
-onMounted(() => {
-  updateCartCount()
-})
 
 function logout() {
   logoutDialog.value = false
@@ -141,7 +135,7 @@ function logout() {
   localStorage.removeItem('shopUser')
   localStorage.removeItem('cart')
 
-  cartCount.value = 0
+  cartStore.cart = []
 
   router.replace('/login')
 }

@@ -5,6 +5,7 @@ import ToolbarView from '../views/ToolbarView.vue'
 import LoginView from '../views/LoginView.vue'
 import AboutMeView from '../views/AboutMeView.vue'
 import GradeView from '../views/GradeView.vue'
+import ProductView from '../views/ProductView.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -27,7 +28,11 @@ const router = createRouter({
         name: 'grade',
         component: GradeView,
         },
-
+        {
+          path: 'product',
+          name: 'product',
+          component: ProductView,
+        },
       ],
     },
 
