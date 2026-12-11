@@ -110,11 +110,11 @@ const cartCount = computed(() => {
 
 const pageTitle = computed(() => {
   if (route.path === '/aboutme') {
-    return 'ABOUT ME PAGE'
+    return 'ABOUT ME'
   } else if (route.path === '/grade') {
-    return 'GRADE PAGE'
+    return 'GRADE'
   } else if (route.path === '/product') {
-    return 'PRODUCT PAGE'
+    return 'PRODUCT'
   } else if (route.path === '/cart') {
     return 'SHOPPING CART'
   } else if (route.path === '/orders') {
