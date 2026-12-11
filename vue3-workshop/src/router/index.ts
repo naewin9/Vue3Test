@@ -6,6 +6,8 @@ import LoginView from '../views/LoginView.vue'
 import AboutMeView from '../views/AboutMeView.vue'
 import GradeView from '../views/GradeView.vue'
 import ProductView from '../views/ProductView.vue'
+import CartView from '../views/CartView.vue'
+
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -33,6 +35,11 @@ const router = createRouter({
           name: 'product',
           component: ProductView,
         },
+        {
+          path: 'cart',
+          name: 'cart',
+          component: CartView,
+        }
       ],
     },
 

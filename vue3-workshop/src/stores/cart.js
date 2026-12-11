@@ -40,5 +40,14 @@ function removeProduct(productId) {
     return item._id !== productId
   })
 }
-  return { cart, cartCount, addToCart, removeProduct }
+function decreaseQuantity(productId) {
+  const item = cart.value.find(item => {
+    return item._id === productId
+  })
+
+  if (item && item.quantity > 1) {
+    item.quantity--
+  }
+}
+  return { cart, cartCount, addToCart, removeProduct, decreaseQuantity }
 })
