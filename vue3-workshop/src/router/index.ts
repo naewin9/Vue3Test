@@ -4,6 +4,7 @@ import RegisterView from '../views/RegisterView.vue'
 import ToolbarView from '../views/ToolbarView.vue'
 import LoginView from '../views/LoginView.vue'
 import AboutMeView from '../views/AboutMeView.vue'
+import GradeView from '../views/GradeView.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -20,6 +21,11 @@ const router = createRouter({
           path: 'aboutme',
           name: 'aboutme',
           component: AboutMeView,
+        },
+        {
+        path: 'grade',
+        name: 'grade',
+        component: GradeView,
         },
 
       ],
