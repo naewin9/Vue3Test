@@ -98,6 +98,9 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useNotificationStore } from '@/stores/notification'
+
+const notificationStore = useNotificationStore()
 
 const score = ref('')
 const grade = ref('')
@@ -109,17 +112,29 @@ function calculateGrade() {
   grade.value = ''
 
   if (input === '') {
-    alert('กรุณากรอกคะแนน')
+    notificationStore.showNotification({
+    type: 'error',
+    title: 'Score required.',
+    message: 'กรุณากรอกคะแนน'
+    })
     return
   }
 
   if (isNaN(number)) {
-    alert('กรุณากรอกตัวเลขเท่านั้น')
+    notificationStore.showNotification({
+      type: 'error',
+      title: 'Invalid input.',
+      message: 'กรุณากรอกตัวเลขเท่านั้น'
+    })
     return
   }
 
   if (number < 0 || number > 100) {
-    alert('กรุณากรอกคะแนนระหว่าง 0 - 100')
+    notificationStore.showNotification({
+      type: 'error',
+      title: 'Invalid score.',
+      message: 'กรุณากรอกคะแนนระหว่าง 0 - 100'
+    })
     return
   }
 

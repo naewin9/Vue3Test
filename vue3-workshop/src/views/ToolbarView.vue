@@ -124,9 +124,6 @@ const pageTitle = computed(() => {
   }
 })
 
-//function updateCartCount() {
-//}
-
 
 function logout() {
   logoutDialog.value = false

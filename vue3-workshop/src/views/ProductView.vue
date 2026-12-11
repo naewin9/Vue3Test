@@ -283,6 +283,9 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useCartStore } from '@/stores/cart'
+import { useNotificationStore } from '@/stores/notification'
+
+const notificationStore = useNotificationStore()
 const cartStore = useCartStore()
 const products = ref([
   {
@@ -379,19 +382,29 @@ function previewImage(event) {
     'image/webp'
   ]
 
-  if (!allowedTypes.includes(file.type)) {
-    alert('รองรับเฉพาะ JPG, PNG และ WEBP')
+    if (!allowedTypes.includes(file.type)) {
     imageFile.value = null
     imagePreview.value = originalImage.value
-    return
-  }
 
-  if (file.size > 5 * 1024 * 1024) {
-    alert('ขนาดรูปภาพต้องไม่เกิน 5 MB')
+    notificationStore.showNotification({
+        type: 'error',
+        title: 'Invalid file type.',
+        message: 'รองรับเฉพาะ JPG, PNG และ WEBP'
+    })
+    return
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
     imageFile.value = null
     imagePreview.value = originalImage.value
+
+    notificationStore.showNotification({
+        type: 'error',
+        title: 'File too large.',
+        message: 'ขนาดรูปภาพต้องไม่เกิน 5 MB'
+    })
     return
-  }
+    }
 
   imageFile.value = file
 
@@ -412,7 +425,11 @@ function saveProduct() {
     !String(form.value.price ?? '').trim() ||
     !String(form.value.stock ?? '').trim()
     ) {
-    alert('กรุณากรอกข้อมูลให้ครบ')
+    notificationStore.showNotification({
+    type: 'error',
+    title: 'Missing information.',
+    message: 'กรุณากรอกข้อมูลให้ครบ'
+    })
     return
   }
 
@@ -425,7 +442,11 @@ function saveProduct() {
     !Number.isInteger(stock) ||
     stock < 0
   ) {
-    alert('กรุณากรอกราคาและจำนวนสินค้าให้ถูกต้อง')
+    notificationStore.showNotification({
+    type: 'error',
+    title: 'Invalid price or stock.',
+    message: 'กรุณากรอกราคาและจำนวนสินค้าให้ถูกต้อง'
+    })
     return
   }
 
@@ -435,7 +456,11 @@ function saveProduct() {
   })
 
   if (duplicate) {
-    alert('รหัสสินค้าซ้ำ')
+    notificationStore.showNotification({
+    type: 'error',
+    title: 'Duplicate product code.',
+    message: 'รหัสสินค้าซ้ำ'
+    })
     return
   }
 
@@ -454,7 +479,11 @@ function saveProduct() {
     })
 
     if (index === -1) {
-      alert('ไม่พบสินค้า')
+      notificationStore.showNotification({
+        type: 'error',
+        title: 'Product not found.',
+        message: 'ไม่พบสินค้า'
+      })
       return
     }
 
@@ -472,7 +501,11 @@ function saveProduct() {
 
   productDialog.value = false
 
-  alert('บันทึกสินค้าสำเร็จ')
+  notificationStore.showNotification({
+    type: 'success',
+    title: 'Product saved.',
+    message: 'บันทึกสินค้าสำเร็จ'
+  })
 }
 
 function deleteProduct(product) {
@@ -491,17 +524,29 @@ function confirmDeleteProduct(product) {
 
   cartStore.removeProduct(product._id)
 
-  alert('ลบสินค้าสำเร็จ')
+  notificationStore.showNotification({
+    type: 'success',
+    title: 'Product deleted.',
+    message: 'ลบสินค้าสำเร็จ'
+  })
 }
     function addToCart(product) {
     const success = cartStore.addToCart(product)
 
     if (!success) {
-        alert('จำนวนสินค้าเกิน Stock')
+        notificationStore.showNotification({
+            type: 'error',
+            title: 'Insufficient stock.',
+            message: 'จำนวนสินค้าเกิน Stock'
+        })
         return
     }
 
-    alert('เพิ่มสินค้าลงตะกร้าสำเร็จ')
+    notificationStore.showNotification({
+        type: 'success',
+        title: 'Added to cart.',
+        message: 'เพิ่มสินค้าในตะกร้าเรียบร้อย'
+    })
     }
 </script>
 

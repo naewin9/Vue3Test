@@ -87,17 +87,29 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useNotificationStore } from '@/stores/notification'
 
 const router = useRouter()
+const notificationStore = useNotificationStore()
 
 const username = ref('')
 const password = ref('')
 
 function login() {
   if (!username.value.trim() || !password.value.trim()) {
-    alert('กรุณากรอกข้อมูลให้ครบ')
+    notificationStore.showNotification({
+      type: 'error',
+      title: 'Missing information.',
+      message: 'กรุณากรอกข้อมูลให้ครบ'
+    })
     return
   }
+
+  notificationStore.showNotification({
+    type: 'success',
+    title: 'Login successful.',
+    message: 'เข้าสู่ระบบสำเร็จ'
+  })
 
   router.replace('/')
 }

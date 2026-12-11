@@ -334,6 +334,9 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useNotificationStore } from '@/stores/notification'
+
+const notificationStore = useNotificationStore()
 
 const profile = ref({
   _id: 'mock-01',
@@ -382,19 +385,29 @@ function previewImage(event) {
     'image/webp'
   ]
 
-  if (!allowedTypes.includes(file.type)) {
-    alert('รองรับเฉพาะ JPG, PNG และ WEBP')
+    if (!allowedTypes.includes(file.type)) {
     imageFile.value = null
-imagePreview.value = originalImage.value
-    return
-  }
+    imagePreview.value = originalImage.value
 
-  if (file.size > 5 * 1024 * 1024) {
-    alert('ขนาดรูปภาพต้องไม่เกิน 5 MB')
-    imageFile.value = null
-imagePreview.value = originalImage.value
+    notificationStore.showNotification({
+        type: 'error',
+        title: 'Invalid file type.',
+        message: 'รองรับเฉพาะ JPG, PNG และ WEBP'
+    })
     return
-  }
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+    imageFile.value = null
+    imagePreview.value = originalImage.value
+
+    notificationStore.showNotification({
+        type: 'error',
+        title: 'File too large.',
+        message: 'ขนาดรูปภาพต้องไม่เกิน 5 MB'
+    })
+    return
+    }
 
   imageFile.value = file
 
@@ -409,11 +422,15 @@ imagePreview.value = originalImage.value
   reader.readAsDataURL(file)
 }
 function saveProfile() {
-  if (
-    !form.value.firstName.trim() ||
-    !form.value.lastName.trim()
-  ) {
-    alert('กรุณากรอกชื่อและนามสกุล')
+    if (
+    !String(form.value.firstName ?? '').trim() ||
+    !String(form.value.lastName ?? '').trim()
+    ) {
+    notificationStore.showNotification({
+    type: 'error',
+    title: 'Required information.',
+    message: 'กรุณากรอกชื่อและนามสกุล'
+    })
     return
   }
 
@@ -424,7 +441,11 @@ function saveProfile() {
 
   editDialog.value = false
 
-  alert('บันทึกข้อมูลสำเร็จ')
+    notificationStore.showNotification({
+    type: 'success',
+    title: 'Profile updated.',
+    message: 'บันทึกข้อมูลสำเร็จ'
+    })
 }
 </script>
 

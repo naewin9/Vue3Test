@@ -190,6 +190,8 @@
 import { ref, computed } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useOrderStore } from '@/stores/order'
+import { useNotificationStore } from '@/stores/notification'
+const notificationStore = useNotificationStore()
 const cartStore = useCartStore()
 const orderStore = useOrderStore()
 const cart = computed(() => {
@@ -212,7 +214,11 @@ function increaseQuantity(item) {
   const success = cartStore.addToCart(item)
 
   if (!success) {
-    alert('สินค้าในสต็อกไม่เพียงพอ')
+    notificationStore.showNotification({
+    type: 'error',
+    title: 'Insufficient stock.',
+    message: 'สินค้าในสต็อกไม่เพียงพอ'
+    })
   }
 }
 
@@ -260,7 +266,11 @@ function confirmCheckout() {
 
   ordering.value = false
 
-  alert('สั่งซื้อสินค้าสำเร็จ')
+  notificationStore.showNotification({
+  type: 'success',
+  title: 'Order placed.',
+  message: 'สั่งซื้อสินค้าสำเร็จ'
+})
 }
 </script>
 

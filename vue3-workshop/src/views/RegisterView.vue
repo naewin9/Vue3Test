@@ -157,7 +157,8 @@
 
     <script setup>
     import { ref } from 'vue'
-
+    import { useNotificationStore } from '@/stores/notification'
+    const notificationStore = useNotificationStore()
     const username = ref('')
     const password = ref('')
     const confirmPassword = ref('')
@@ -182,12 +183,20 @@
         !university.value.trim() ||
         !major.value.trim()
     ) {
-        alert('กรุณากรอกข้อมูลให้ครบ')
+        notificationStore.showNotification({
+        type: 'error',
+        title: 'Missing information.',
+        message: 'กรุณากรอกข้อมูลให้ครบ'
+        })
         return
     }
 
     if (password.value !== confirmPassword.value) {
-        alert('รหัสผ่านไม่ตรงกัน')
+        notificationStore.showNotification({
+            type: 'error',
+            title: 'Password mismatch.',
+            message: 'รหัสผ่านไม่ตรงกัน'
+        })
         return
     }
 
@@ -195,11 +204,19 @@
         age.value !== '' &&
         (!Number.isInteger(Number(age.value)) || Number(age.value) < 1)
     ) {
-        alert('กรุณากรอกอายุให้ถูกต้อง')
+        notificationStore.showNotification({
+            type: 'error',
+            title: 'Invalid age.',
+            message: 'กรุณากรอกอายุให้ถูกต้อง'
+        })
         return
     }
 
-    alert('ข้อมูลถูกต้อง')
+    notificationStore.showNotification({
+        type: 'success',
+        title: 'Registration successful.',
+        message: 'ข้อมูลถูกต้อง'
+    })
     }
     </script>
 
