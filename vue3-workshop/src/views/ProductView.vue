@@ -284,9 +284,10 @@
 import { ref, computed } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useNotificationStore } from '@/stores/notification'
-
+import { useConfirmStore } from '@/stores/confirm'
 const notificationStore = useNotificationStore()
 const cartStore = useCartStore()
+const confirmStore = useConfirmStore()
 const products = ref([
   {
     _id: '1',
@@ -509,13 +510,17 @@ function saveProduct() {
 }
 
 function deleteProduct(product) {
-  const confirmed = confirm(
-    'คุณต้องการลบสินค้า ' + product.productName + ' หรือไม่?'
-  )
+  confirmStore.openDialog({
+    title: 'Delete product.',
+    message: 'คุณต้องการลบสินค้า ' + product.productName + ' หรือไม่?',
+    icon: 'mdi-delete-outline',
+    confirmText: 'Delete',
+    danger: true,
 
-  if (confirmed) {
-    confirmDeleteProduct(product)
-  }
+    onConfirm: () => {
+      confirmDeleteProduct(product)
+    }
+  })
 }
 function confirmDeleteProduct(product) {
   products.value = products.value.filter(item => {

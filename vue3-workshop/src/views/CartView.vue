@@ -191,6 +191,8 @@ import { ref, computed } from 'vue'
 import { useCartStore } from '@/stores/cart'
 import { useOrderStore } from '@/stores/order'
 import { useNotificationStore } from '@/stores/notification'
+import { useConfirmStore } from '@/stores/confirm'
+const confirmStore = useConfirmStore()
 const notificationStore = useNotificationStore()
 const cartStore = useCartStore()
 const orderStore = useOrderStore()
@@ -235,11 +237,17 @@ function checkout() {
     return
   }
 
-  const confirmed = confirm('คุณต้องการยืนยันการสั่งซื้อสินค้าหรือไม่?')
+  confirmStore.openDialog({
+    title: 'Confirm your order.',
+    message: 'คุณต้องการยืนยันการสั่งซื้อสินค้าหรือไม่?',
+    icon: 'mdi-shopping-outline',
+    confirmText: 'Confirm Order',
+    danger: false,
 
-  if (confirmed) {
-    confirmCheckout()
-  }
+    onConfirm: () => {
+      confirmCheckout()
+    }
+  })
 }
 
 function confirmCheckout() {
